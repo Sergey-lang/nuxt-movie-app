@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PlusIcon from '~/components/Icons/PlusIcon.vue';
 
 type Variant = 'primary' | 'secondary' | 'third' | 'line';
 type Size = 's' | 'l';

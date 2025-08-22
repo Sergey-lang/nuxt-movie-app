@@ -1,23 +1,28 @@
 <script setup lang="ts">
 import ProfileIcon from '~/components/Icons/ProfileIcon.vue';
 import ExitIcon from '~/components/Icons/ExitIcon.vue';
-import { useAuthStore } from '@/stores/auth.store';
+// import { useAuthStore } from '@/stores/auth.store';
 import { useRouter } from 'vue-router';
 import { onMounted, ref } from 'vue';
-import { useProfileStore } from '@/stores/profile.store';
+// import { useProfileStore } from '@/stores/profile.store';
 import ConfirmPopup from '~/components/ConfirmPopup.vue';
 
-const authStore = useAuthStore();
-const profileStore = useProfileStore();
+// const authStore = useAuthStore();
+// const profileStore = useProfileStore();
+const profileStore = {
+    profile: {
+        name: 'Sergey'
+    }
+}
 const router = useRouter();
 const isOpened = ref<boolean>(false);
 
 onMounted(() => {
-    profileStore.getUserProfile();
+    // profileStore.getUserProfile();
 });
 
 const logout = () => {
-    authStore.clearToken();
+    // authStore.clearToken();
     router.push({ name: 'auth' });
 };
 </script>
@@ -25,7 +30,7 @@ const logout = () => {
 <template>
     <header class="header">
         <NuxtLink to="/" class="logo">
-            <img src="/logo.svg" alt="logo" class="logo" />
+            <img src="~/assets/logo.svg" alt="logo" class="logo" />
         </NuxtLink>
         <slot />
         <ul class="profile-bar">

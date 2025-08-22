@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import SearchIcon from '@components/Icons/SearchIcon.vue';
-import type { Nullable } from '@shared/types';
+import SearchIcon from '~/components/Icons/SearchIcon.vue';
+import type { Nullable } from '~/shared/types';
 
 defineOptions({ inheritAttrs: false });
 

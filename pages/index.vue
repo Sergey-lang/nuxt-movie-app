@@ -1,11 +1,10 @@
 <script setup lang="ts">
-const msg = 'Login'
+import HomePageLayout from '~/widgets/HomePageLayout/HomePageLayout.vue';
+
 </script>
 
 <template>
-    <main>
-        <h1 class="hello">{{ msg }}</h1>
-    </main>
+    <HomePageLayout />
 </template>
 
 <style scoped>

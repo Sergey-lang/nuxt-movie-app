@@ -6,6 +6,7 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
+    "lint": "eslint . --ext .js,.ts,.vue",
     "format": "prettier --write \"src/**/*.{js,ts,vue,json,css,scss,md}\"",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
