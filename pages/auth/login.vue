@@ -5,6 +5,10 @@ import Input from '~/components/Input.vue';
 // import { useAuthStore } from '~/stores/auth.store';
 import { useRouter } from 'vue-router';
 
+definePageMeta({
+    layout: 'auth',
+})
+
 const form = ref<{ email?: string; password?: string }>({
     email: 'john@mail.com',
     password: 'changeme',

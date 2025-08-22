@@ -37,17 +37,16 @@ const handleKeyup = () => {
     }
 };
 
-const activeRoute = computed(() => {
+const isActiveMainPage = computed(() => {
     return {
-        authPage: router.path === '/auth/login',
         mainPage: router.path === '/',
     };
 });
 </script>
 
 <template>
-    <Header v-if="!activeRoute.authPage">
-        <div class="search-bar" v-if="activeRoute.mainPage">
+    <Header >
+        <div class="search-bar" v-if="isActiveMainPage.mainPage">
             <Input
                 v-model="query"
                 @keyup.enter="handleKeyup"
@@ -60,7 +59,7 @@ const activeRoute = computed(() => {
         </div>
     </Header>
     <SearchBar
-        v-if="debouncedQuery && activeRoute.mainPage"
+        v-if="debouncedQuery && isActiveMainPage.mainPage"
         :query="debouncedQuery"
         :totalResults="store.totalResults"
     />
