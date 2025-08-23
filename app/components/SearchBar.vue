@@ -7,7 +7,7 @@ defineProps<{ totalResults?: number; query: string }>();
 <template>
     <div class="search-bar">
         <div class="search-result">You searched for: {{ query }}</div>
-        <Button variant="primary" icon>{{ totalResults }} results</Button>
+        <Button variant="secondary" icon>{{ totalResults }} results</Button>
     </div>
 </template>
 

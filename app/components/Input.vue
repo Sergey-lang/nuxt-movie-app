@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import SearchIcon from '~/components/Icons/SearchIcon.vue';
 import type { Nullable } from '~/shared/types';
 
 defineOptions({ inheritAttrs: false });
@@ -25,7 +24,7 @@ const model = defineModel<string>({ default: '' });
             class="input"
             v-bind="$attrs"
         />
-        <SearchIcon v-if="icon" class="search-icon" />
+        <Icon name="icons:search" v-if="icon" class="search-icon" />
         <span v-if="error" class="error">{{ error }}</span>
     </div>
 </template>

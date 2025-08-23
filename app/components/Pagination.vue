@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import ArrowIcon from '~/components/Icons/ArrowIcon.vue';
 
 const { totalPages, currentPage } = defineProps<{
     currentPage: number;
@@ -86,10 +85,10 @@ const handleClick = (item: number | string) => {
                 @click="handleClick(item)"
             >
                 <span v-if="item === 'prev'">
-                    <ArrowIcon class="arrow arrow-left" />
+                    <Icon name="icons:arrow" class="arrow arrow-left" />
                 </span>
                 <span v-else-if="item === 'next'">
-                    <ArrowIcon class="arrow arrow-right" />
+                    <Icon ame="icons:arrow"  class="arrow arrow-right" />
                 </span>
                 <span v-else-if="item === 'dots'">...</span>
                 <span v-else>{{ item }}</span>

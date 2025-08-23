@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import ProfileIcon from '~/components/Icons/ProfileIcon.vue';
-import ExitIcon from '~/components/Icons/ExitIcon.vue';
 // import { useAuthStore } from '@/stores/auth.store';
 import { useRouter } from 'vue-router';
 import { onMounted, ref } from 'vue';
@@ -37,14 +35,14 @@ const logout = () => {
             <li>
                 <NuxtLink to="/profile" active-class="active-link" title="View Profile">
                     <div class="profile-link">
-                        <ProfileIcon class="profile-icon" />
+                        <Icon name="icons:profile" class="profile-icon" />
                         <p>{{ profileStore?.profile?.name }}</p>
                     </div>
                 </NuxtLink>
             </li>
             <li @click="isOpened = !isOpened">
-                <a href="#" aria-label="Logout" title="Logout">
-                    <ExitIcon class="exit-icon" />
+                <a href="#" aria-label="Logout" title="Logout" class="exit-link">
+                    <Icon name="icons:exit" class="exit-icon" />
                 </a>
             </li>
         </ul>
@@ -87,9 +85,14 @@ const logout = () => {
     cursor: pointer;
 }
 
+.exit-link {
+    display: flex;
+    align-items: center;
+}
+
 .exit-icon {
     width: 1rem;
-    height: auto;
+    //height: auto;
     cursor: pointer;
 }
 

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import PlusIcon from '~/components/Icons/PlusIcon.vue';
 
 type Variant = 'primary' | 'secondary' | 'third' | 'line';
 type Size = 's' | 'l';
@@ -28,10 +27,9 @@ const {
         :disabled="disabled"
         :autofocus="autofocus"
     >
-        <PlusIcon
-            v-if="icon && variant !== 'primary'"
-            :class="['icon', { 'icon--disabled': disabled }]"
-        />
+        <Icon name="icons:plus"
+              v-if="icon && variant !== 'primary'"
+              :class="['icon', { 'icon--disabled': disabled }]" />
         <p class="btn-name">
             <slot />
         </p>
