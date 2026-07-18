@@ -1,61 +1,92 @@
 <script setup lang="ts">
+import { nextTick, ref, watch } from 'vue';
 
-const { isOpened, text } = defineProps<{
+const props = defineProps<{
     isOpened: boolean;
     text: string;
 }>();
 
 const emit = defineEmits<{
-    (e: 'ok'): void;
-    (e: 'cancel'): void;
+    ok: [];
+    cancel: [];
 }>();
+
+const dialog = ref<HTMLDivElement | null>(null);
+let triggerElement: HTMLElement | null = null;
+
+watch(
+    () => props.isOpened,
+    async (isOpened) => {
+        if (isOpened) {
+            triggerElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            await nextTick();
+            dialog.value?.focus();
+        } else {
+            triggerElement?.focus();
+            triggerElement = null;
+        }
+    },
+);
+
+const cancel = () => emit('cancel');
 </script>
 
 <template>
-    <Transition name="fade">
-        <Teleport to="body">
-            <div class="cover" v-if="isOpened">
-                <div class="popup">
-                    {{ text }}
+    <Teleport to="body">
+        <Transition name="fade">
+            <div
+                v-if="isOpened"
+                class="cover"
+                role="presentation"
+                @click.self="cancel"
+                @keydown.esc="cancel"
+            >
+                <div
+                    ref="dialog"
+                    class="popup"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="confirm-title"
+                    tabindex="-1"
+                >
+                    <p id="confirm-title">{{ text }}</p>
                     <div class="popup-actions">
                         <Button @click="emit('ok')">Yes</Button>
-                        <Button @click="emit('cancel')">No</Button>
+                        <Button variant="secondary" @click="cancel">No</Button>
                     </div>
                 </div>
             </div>
-        </Teleport>
-    </Transition>
+        </Transition>
+    </Teleport>
 </template>
 
 <style scoped>
 .cover {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    z-index: var(--z-index-overlay);
+    background-color: var(--color-overlay);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .popup {
-    padding: 3rem;
-    border-radius: 1rem;
-    background: white;
+    padding: var(--space-2xl);
+    border-radius: var(--radius-2xl);
+    background: var(--color-surface);
 }
 
 .popup-actions {
-    margin-top: 1rem;
+    margin-top: var(--space-md);
     display: flex;
     justify-content: center;
-    gap: 0.5rem;
+    gap: var(--space-xs);
 }
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 0.3s ease;
+    transition: opacity var(--duration-normal) var(--easing-standard);
 }
 
 .fade-enter-from,

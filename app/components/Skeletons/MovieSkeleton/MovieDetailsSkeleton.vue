@@ -25,10 +25,10 @@
 .movie-details {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    max-width: 800px;
+    gap: var(--space-lg);
+    max-width: var(--layout-details-max);
     margin: 0 auto;
-    padding: 2rem;
+    padding: var(--space-xl);
 }
 
 .poster-box {
@@ -41,9 +41,9 @@
     width: 50%;
     aspect-ratio: 165 / 244;
     overflow: hidden;
-    border-radius: 0.625rem;
-    outline: 1px solid var(--color-blue-primary);
-    outline-offset: -1px;
+    border-radius: var(--radius-lg);
+    outline: var(--border-width) solid var(--color-brand);
+    outline-offset: calc(-1 * var(--border-width));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -52,29 +52,29 @@
 .poster-skeleton {
     width: 100%;
     height: 100%;
-    background-color: #e6eaf5;
-    animation: pulse 1.2s ease-in-out infinite;
-    border-radius: 0.625rem;
+    background-color: var(--color-surface-skeleton);
+    animation: pulse var(--duration-skeleton) var(--easing-pulse) infinite;
+    border-radius: var(--radius-lg);
 }
 
 .skeleton-title {
     width: 60%;
-    height: 2.5rem;
-    background-color: #e6eaf5;
-    animation: pulse 1.2s ease-in-out infinite;
-    border-radius: 0.375rem;
+    height: var(--size-skeleton-title);
+    background-color: var(--color-surface-skeleton);
+    animation: pulse var(--duration-skeleton) var(--easing-pulse) infinite;
+    border-radius: var(--radius-skeleton-title);
 }
 
 .skeleton-line {
-    height: 1rem;
-    background-color: #e6eaf5;
-    animation: pulse 1.2s ease-in-out infinite;
-    border-radius: 0.25rem;
-    margin-bottom: 0.5rem;
+    height: var(--size-icon-sm);
+    background-color: var(--color-surface-skeleton);
+    animation: pulse var(--duration-skeleton) var(--easing-pulse) infinite;
+    border-radius: var(--radius-xs);
+    margin-bottom: var(--space-xs);
 }
 
 .skeleton-paragraph .skeleton-line {
-    margin-bottom: 0.4rem;
+    margin-bottom: var(--space-skeleton-paragraph);
 }
 
 .w-100 {
@@ -104,7 +104,7 @@
 @keyframes pulse {
     0%,
     100% {
-        opacity: 0.5;
+        opacity: var(--opacity-skeleton-low);
     }
     50% {
         opacity: 1;

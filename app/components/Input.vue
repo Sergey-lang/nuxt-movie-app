@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Nullable } from '~/shared/types';
 
-defineOptions({ inheritAttrs: false });
+defineOptions({ name: 'BaseInput', inheritAttrs: false });
 
 type OwnProps = {
     icon?: boolean;
@@ -20,12 +20,21 @@ const model = defineModel<string>({ default: '' });
     <div class="input-wrapper">
         <input
             :value="model"
-            @input="model = ($event.target as HTMLInputElement).value"
             class="input"
             v-bind="$attrs"
+            :aria-invalid="Boolean(error)"
+            @input="model = ($event.target as HTMLInputElement).value"
         />
-        <Icon name="icons:search" v-if="icon" class="search-icon" />
-        <span v-if="error" class="error">{{ error }}</span>
+        <Icon
+            v-if="icon"
+            name="icons:search"
+            class="search-icon"
+        />
+        <span
+            v-if="error"
+            class="error"
+            >{{ error }}</span
+        >
     </div>
 </template>
 
@@ -35,34 +44,31 @@ const model = defineModel<string>({ default: '' });
 }
 
 .input {
-    width: 17.5rem;
-    --color-dark-grey-text: #929bbc;
-    --x-padding: 0.9375rem;
-    --y-padding: 0.625rem;
-    border: 1px solid var(--color-border);
-    border-radius: 0.31rem;
-    font-size: 0.875rem;
-    color: var(--color-dark-grey-text);
-    padding: var(--y-padding) calc(var(--x-padding) + 1rem + 2px) var(--y-padding) var(--x-padding);
+    width: var(--size-input-width);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-disabled);
+    padding: var(--space-sm) calc(var(--space-field-inline) + var(--size-icon-sm) + var(--focus-ring-width)) var(--space-sm) var(--space-field-inline);
 }
 
 .error {
     position: absolute;
-    font-size: 0.75rem;
-    bottom: -13px;
+    font-size: var(--font-size-xs);
+    bottom: var(--offset-field-error);
     right: 0;
-    color: rgba(255, 0, 0, 0.8);
+    color: var(--color-text-error);
 }
 
 .input:focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 1px;
+    outline: var(--focus-ring-width) solid var(--color-brand-hover);
+    outline-offset: var(--focus-ring-offset);
     z-index: 1;
 }
 
 .search-icon {
     position: absolute;
-    right: 0.9375rem;
+    right: var(--space-field-inline);
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import '~/assets/css/main.css';
-
 </script>
 
 <template>
@@ -8,3 +7,7 @@ import '~/assets/css/main.css';
         <NuxtPage />
     </NuxtLayout>
 </template>
+
+<style>
+
+</style>

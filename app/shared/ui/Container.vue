@@ -1,3 +1,7 @@
+<script setup lang="ts">
+defineOptions({ name: 'PageContainer' });
+</script>
+
 <template>
     <div class="base-container">
         <slot />
@@ -6,9 +10,9 @@
 
 <style scoped>
 .base-container {
-    max-width: 72.3rem;
+    max-width: var(--layout-container-max);
     margin: 0 auto;
-    padding-bottom: 3.625rem;
+    padding-bottom: var(--layout-container-bottom);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -16,8 +20,8 @@
 
 @media (max-width: 1280px) {
     .base-container {
-        padding-right: 0.5rem;
-        padding-left: 0.5rem;
+        padding-right: var(--layout-container-gutter);
+        padding-left: var(--layout-container-gutter);
     }
 }
 </style>

@@ -7,21 +7,25 @@ defineProps<{ totalResults?: number; query: string }>();
 <template>
     <div class="search-bar">
         <div class="search-result">You searched for: {{ query }}</div>
-        <Button variant="secondary" icon>{{ totalResults }} results</Button>
+        <Button
+            variant="primary"
+            icon
+            >{{ totalResults }} results</Button
+        >
     </div>
 </template>
 
 <style scoped>
 .search-bar {
-    gap: 1.06rem;
-    height: 2.55rem;
+    gap: var(--space-search-gap);
+    height: var(--size-search-bar-height);
     display: flex;
     align-items: center;
     justify-content: flex-start;
 }
 
 .search-result {
-    font-size: 1.37rem;
+    font-size: var(--font-size-lg);
 }
 
 @media (max-width: 768px) {

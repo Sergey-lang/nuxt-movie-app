@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+.nuxt
+.output
+node_modules
+coverage
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile*
+docker-compose*.yml
+README.md

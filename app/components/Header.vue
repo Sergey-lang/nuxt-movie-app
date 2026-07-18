@@ -1,55 +1,54 @@
 <script setup lang="ts">
-// import { useAuthStore } from '@/stores/auth.store';
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { onMounted, ref } from 'vue';
-// import { useProfileStore } from '@/stores/profile.store';
 import ConfirmPopup from '~/components/ConfirmPopup.vue';
+import { useAuthStore } from '~/stores/auth.store';
 
-// const authStore = useAuthStore();
-// const profileStore = useProfileStore();
-const profileStore = {
-    profile: {
-        name: 'Sergey'
-    }
-}
+defineOptions({ name: 'AppHeader' });
+
+const authStore = useAuthStore();
 const router = useRouter();
-const isOpened = ref<boolean>(false);
+const isLogoutConfirmationOpened = ref(false);
 
-onMounted(() => {
-    // profileStore.getUserProfile();
-});
-
-const logout = () => {
-    // authStore.clearToken();
-    router.push({ name: 'auth' });
+const logout = async () => {
+    await authStore.logout();
+    isLogoutConfirmationOpened.value = false;
+    await router.push('/auth/login');
 };
 </script>
 
 <template>
     <header class="header">
         <NuxtLink to="/" class="logo">
-            <img src="~/assets/logo.svg" alt="logo" class="logo" />
+            <img src="~/assets/logo.svg" alt="Movie app" class="logo" />
         </NuxtLink>
         <slot />
-        <ul class="profile-bar">
+        <ul v-if="authStore.isAuthenticated" class="profile__bar">
             <li>
-                <NuxtLink to="/profile" active-class="active-link" title="View Profile">
-                    <div class="profile-link">
-                        <Icon name="icons:profile" class="profile-icon" />
-                        <p>{{ profileStore?.profile?.name }}</p>
-                    </div>
+                <NuxtLink to="/profile" active-class="profile__link-active" title="View profile">
+                    <span class="profile__link">
+                        <Icon name="icons:profile" class="profile__icon" />
+                        <span>{{ authStore.user?.name }}</span>
+                    </span>
                 </NuxtLink>
             </li>
-            <li @click="isOpened = !isOpened">
-                <a href="#" aria-label="Logout" title="Logout" class="exit-link">
-                    <Icon name="icons:exit" class="exit-icon" />
-                </a>
+            <li>
+                <button
+                    type="button"
+                    aria-label="Logout"
+                    title="Logout"
+                    class="exit-button"
+                    @click="isLogoutConfirmationOpened = true"
+                >
+                    <Icon name="icons:exit" class="exit-button__icon" />
+                </button>
             </li>
         </ul>
+        <NuxtLink v-else to="/auth/login">Login</NuxtLink>
         <ConfirmPopup
-            :is-opened="isOpened"
+            :is-opened="isLogoutConfirmationOpened"
             text="Are you sure you want to log out?"
-            @cancel="isOpened = false"
+            @cancel="isLogoutConfirmationOpened = false"
             @ok="logout"
         />
     </header>
@@ -57,55 +56,45 @@ const logout = () => {
 
 <style scoped>
 .header {
-    height: 8.1rem;
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+    height: var(--size-header-height);
+    padding: var(--space-2xl) 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.profile-bar {
+.profile__bar,
+.profile__link {
     display: flex;
     align-items: center;
-    gap: 0.56rem;
+    gap: var(--space-header-item);
 }
 
-.profile-link {
+.profile__link-active {
+    font-weight: var(--font-weight-bold);
+}
+
+.profile__icon,
+.exit-button__icon {
+    width: var(--size-icon-sm);
+}
+
+.exit-button {
     display: flex;
     align-items: center;
-    gap: 0.56rem;
-}
-
-.active-link p {
-    font-weight: bold;
-}
-
-.profile-icon {
-    cursor: pointer;
-}
-
-.exit-link {
-    display: flex;
-    align-items: center;
-}
-
-.exit-icon {
-    width: 1rem;
-    //height: auto;
+    color: inherit;
     cursor: pointer;
 }
 
 @media (max-width: 768px) {
     .header {
-        flex-direction: column;
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-        gap: 0.5rem;
         height: auto;
+        flex-direction: column;
+        padding: var(--space-md) 0;
+        gap: var(--space-xs);
     }
 
-    .profile-bar {
+    .profile__bar {
         display: none;
     }
 }

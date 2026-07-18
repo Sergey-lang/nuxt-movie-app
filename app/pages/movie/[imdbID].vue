@@ -1,71 +1,63 @@
-<script setup>
+<script setup lang="ts">
+import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { onMounted } from 'vue';
-// import { useMovieStore } from '@/stores/movie.store.ts';
+import fallbackImage from '~/assets/no-image.png';
 import MovieDetailsSkeleton from '~/components/Skeletons/MovieSkeleton/MovieDetailsSkeleton.vue';
+import type { MovieDetails } from '~/shared/types';
 
 const route = useRoute();
-
-const handleImgError = (e) => {
-    e.target.src = '/placeholder.jpg';
-};
-
 const router = useRouter();
+const imdbID = computed(() => String(route.params.imdbID ?? ''));
 
-// const store = useMovieStore();
-const store = {
-    currentPage: 1,
-    movies: [],
-    totalPages: 0,
-    isLoading: false,
-    movie: {
-        Poster: '',
-        Title: 'Dump title',
-        Year: 2004,
-        imdbID: 123,
-        Type: 'Some type',
-        Plot: 'Some plot',
-    }
-}
+const { data: movie, pending, error } = await useFetch<MovieDetails>(
+    () => `/api/movies/${encodeURIComponent(imdbID.value)}`,
+);
 
-onMounted(() => {
-    const id = route.params.imdbID;
-    if (typeof id === 'string') {
-        // store.fetchMovie(id);
-    }
+const poster = ref(fallbackImage);
+
+watchEffect(() => {
+    poster.value = movie.value?.Poster && movie.value.Poster !== 'N/A' ? movie.value.Poster : fallbackImage;
 });
 
-const back = () => router.back();
+useSeoMeta({
+    title: () => movie.value?.Title ?? 'Movie',
+    description: () => movie.value?.Plot ?? 'Movie details',
+    ogDescription: () => movie.value?.Plot ?? 'Movie details',
+});
+
+const handleImgError = () => {
+    poster.value = fallbackImage;
+};
 </script>
 
 <template>
-    <MovieDetailsSkeleton v-if="store.isLoading" />
-    <section class="movie-details" v-else>
+    <MovieDetailsSkeleton v-if="pending" />
+    <section v-else-if="error" class="movie-state" role="alert">
+        <h1>Movie not found</h1>
+        <Button @click="router.back()">Back</Button>
+    </section>
+    <section v-else-if="movie" class="movie-details">
         <div class="poster-box">
             <div class="poster-wrapper">
                 <img
-                    v-if="!store.isLoading"
-                    :src="store.movie.Poster"
-                    :alt="store.movie.Title"
+                    :src="poster"
+                    :alt="`${movie.Title} poster`"
                     class="movie-poster"
-                    loading="lazy"
                     @error="handleImgError"
                 />
             </div>
         </div>
         <div class="movie-content">
-            <h1 class="movie-title">{{ store.movie.Title }}</h1>
+            <h1 class="movie-title">{{ movie.Title }}</h1>
             <ul class="movie-meta">
-                <li><strong>Year:</strong> {{ store.movie.Year }}</li>
-                <li><strong>IMDB ID:</strong> {{ store.movie.imdbID }}</li>
-                <li><strong>Type:</strong> {{ store.movie.Type }}</li>
+                <li><strong>Year:</strong> {{ movie.Year }}</li>
+                <li><strong>IMDb ID:</strong> {{ movie.imdbID }}</li>
+                <li><strong>Type:</strong> {{ movie.Type }}</li>
+                <li v-if="movie.Genre"><strong>Genre:</strong> {{ movie.Genre }}</li>
+                <li v-if="movie.imdbRating"><strong>Rating:</strong> {{ movie.imdbRating }}</li>
             </ul>
-
-            <p class="movie-description">
-                {{ store.movie.Plot }}
-            </p>
-
-            <button @click="back" class="back-button">← Back</button>
+            <p class="movie-description">{{ movie.Plot }}</p>
+            <Button class="back-button" @click="router.back()">← Back</Button>
         </div>
     </section>
 </template>
@@ -74,70 +66,60 @@ const back = () => router.back();
 .movie-details {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    max-width: 800px;
+    gap: var(--space-lg);
+    max-width: var(--layout-details-max);
     margin: 0 auto;
-    padding: 2rem;
+    padding: var(--space-xl);
+}
+
+.movie-state {
+    display: grid;
+    place-items: center;
+    gap: var(--space-md);
+    padding: var(--space-3xl) var(--space-md);
 }
 
 .poster-box {
     display: flex;
     justify-content: center;
-    width: 100%;
 }
 
 .poster-wrapper {
     width: 50%;
     aspect-ratio: 165 / 244;
     overflow: hidden;
-    border-radius: 0.625rem;
-    outline: 1px solid var(--color-blue-primary);
-    outline-offset: -1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: var(--radius-lg);
+    outline: var(--border-width) solid var(--color-brand);
+    outline-offset: calc(-1 * var(--border-width));
 }
 
 .movie-poster {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
 }
 
 .movie-content {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-md);
 }
 
 .movie-title {
-    font-size: 2rem;
-    font-weight: bold;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
 }
 
 .movie-meta {
     list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.movie-meta li {
-    margin-bottom: 0.25rem;
 }
 
 .movie-description {
-    line-height: 1.6;
-    color: #444;
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
 }
 
 .back-button {
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    background-color: var(--color-blue-primary);
-    color: white;
-    border: none;
-    border-radius: 0.5rem;
-    cursor: pointer;
+    align-self: start;
 }
 </style>

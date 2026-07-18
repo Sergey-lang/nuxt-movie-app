@@ -1,167 +1,105 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import {
+    getPaginationItems,
+    isPaginationItemDisabled,
+    type PageItem,
+} from '~/shared/utils/pagination';
 
-const { totalPages, currentPage } = defineProps<{
+defineOptions({ name: 'AppPagination' });
+
+const props = defineProps<{
     currentPage: number;
     totalPages: number;
 }>();
 
 const emit = defineEmits<{
-    (e: 'change', page: number): void;
+    change: [page: number];
 }>();
 
-const pagesToShow = computed(() => {
-    const pages: (number | string)[] = [];
-    const total = totalPages;
-    const current = currentPage;
+const pagesToShow = computed<PageItem[]>(() =>
+    getPaginationItems(props.currentPage, props.totalPages),
+);
 
-    pages.push('prev');
+const isDisabled = (item: PageItem): boolean =>
+    isPaginationItemDisabled(item, props.currentPage, props.totalPages);
 
-    if (total <= 5) {
-        for (let i = 1; i <= total; i++) pages.push(i);
-    } else {
-        pages.push(1);
-
-        let start = current - 1;
-        let end = current + 1;
-
-        if (current <= 3) {
-            start = 2;
-            end = 4;
-        } else if (current >= total - 2) {
-            start = total - 3;
-            end = total - 1;
-        }
-
-        if (start > 2) pages.push('dots');
-
-        for (let i = start; i <= end; i++) {
-            if (i > 1 && i < total) pages.push(i);
-        }
-
-        if (end < total - 1) pages.push('dots');
-
-        pages.push(total);
-    }
-
-    pages.push('next');
-
-    return pages;
-});
-
-const handleClick = (item: number | string) => {
-    if (item === 'prev') {
-        if (currentPage > 1) emit('change', currentPage - 1);
-    } else if (item === 'next') {
-        if (currentPage < totalPages) emit('change', currentPage + 1);
-    } else if (typeof item === 'number') {
-        emit('change', item);
-    }
+const handleClick = (item: PageItem) => {
+    if (isDisabled(item)) return;
+    const page = item === 'prev' ? props.currentPage - 1 : item === 'next' ? props.currentPage + 1 : item;
+    if (typeof page === 'number' && page !== props.currentPage) emit('change', page);
 };
 </script>
 
 <template>
-    <div class="pagination-wrapper">
-        <nav class="pagination">
-            <button
-                v-for="item in pagesToShow"
-                :key="item"
-                :disabled="
-                    item === 'dots' ||
-                    (item === 'prev' && currentPage === 1) ||
-                    (item === 'next' && currentPage === totalPages)
-                "
-                :class="[
-                    'pagination-button',
-                    {
-                        active: item === currentPage,
-                        dots: item === 'dots',
-                        arrow: item === 'prev' || item === 'next',
-                        'arrow-disabled':
-                            (item === 'prev' && currentPage === 1) ||
-                            (item === 'next' && currentPage === totalPages),
-                    },
-                ]"
-                @click="handleClick(item)"
-            >
-                <span v-if="item === 'prev'">
-                    <Icon name="icons:arrow" class="arrow arrow-left" />
-                </span>
-                <span v-else-if="item === 'next'">
-                    <Icon ame="icons:arrow"  class="arrow arrow-right" />
-                </span>
-                <span v-else-if="item === 'dots'">...</span>
-                <span v-else>{{ item }}</span>
-            </button>
-        </nav>
-    </div>
+    <nav class="pagination" aria-label="Movie results pages">
+        <button
+            v-for="item in pagesToShow"
+            :key="item"
+            type="button"
+            :disabled="isDisabled(item)"
+            :aria-label="
+                item === 'prev' ? 'Previous page' : item === 'next' ? 'Next page' : `Page ${item}`
+            "
+            :aria-current="item === currentPage ? 'page' : undefined"
+            :class="[
+                'pagination-button',
+                {
+                    active: item === currentPage,
+                    dots: typeof item === 'string' && item.startsWith('dots'),
+                },
+            ]"
+            @click="handleClick(item)"
+        >
+            <Icon v-if="item === 'prev'" name="icons:arrow" class="arrow arrow-left" />
+            <Icon v-else-if="item === 'next'" name="icons:arrow" class="arrow arrow-right" />
+            <span v-else-if="typeof item === 'string'">…</span>
+            <span v-else>{{ item }}</span>
+        </button>
+    </nav>
 </template>
 
 <style scoped>
-.pagination-wrapper {
-    display: flex;
-    justify-content: center;
-}
-
 .pagination {
-    --border-radius: 0.3125rem;
-
     width: min-content;
+    margin: 0 auto;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
 }
 
 .pagination-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.875rem;
-    height: 1.6875rem;
+    display: grid;
+    place-items: center;
+    width: var(--size-pagination-width);
+    height: var(--size-pagination-height);
     cursor: pointer;
-    color: #010515;
-}
-
-.pagination-button:focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 1px;
-    z-index: 1;
+    color: var(--color-text-primary);
 }
 
 .pagination-button:not(:last-child) {
-    border-right: 1px solid var(--color-border);
-}
-
-.pagination-button:first-child {
-    border-bottom-left-radius: var(--border-radius);
-    border-top-left-radius: var(--border-radius);
-}
-
-.pagination-button:last-child {
-    border-bottom-right-radius: var(--border-radius);
-    border-top-right-radius: var(--border-radius);
+    border-right: var(--border-width) solid var(--color-border);
 }
 
 .pagination-button.active {
-    background-color: #f3f5f9;
+    background-color: var(--color-surface-subtle);
+}
+
+.pagination-button:disabled {
+    cursor: default;
+    color: var(--color-text-disabled);
+}
+
+.pagination-button:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-brand-hover);
+    outline-offset: var(--focus-ring-offset);
 }
 
 .arrow {
-    color: var(--color-blue-primary);
+    color: var(--color-brand);
 }
 
 .arrow-right {
-    transform: rotate(-180deg);
-}
-
-.arrow-disabled svg {
-    color: #929bbc;
-    pointer-events: none;
-}
-
-.pagination-button.dots {
-    cursor: default;
+    transform: rotate(180deg);
 }
 </style>

@@ -1,3 +1,7 @@
+<script setup lang="ts">
+defineOptions({ name: 'EmptyState' });
+</script>
+
 <template>
     <div class="no-result">
         <p class="no-result__text">Nothing found for your search.</p>
@@ -10,13 +14,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 3rem 1rem;
+    padding: var(--space-2xl) var(--space-md);
     text-align: center;
-    color: #010515;
+    color: var(--color-text-primary);
     height: 100%;
 }
 
 .no-result__text {
-    font-size: 1rem;
+    font-size: var(--font-size-md);
 }
 </style>

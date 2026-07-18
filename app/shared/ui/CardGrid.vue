@@ -1,23 +1,21 @@
 <script setup lang="ts">
-import type { MovieType } from '~/shared/types';
-import MovieCard from '~/components/MovieCard.vue';
 import MovieSkeleton from '~/components/Skeletons/MovieSkeleton/MovieSkeleton.vue';
+import type { MovieSummary } from '~/shared/types';
 
 defineProps<{
-    movies: MovieType[];
+    movies: MovieSummary[];
     isLoading: boolean;
 }>();
 </script>
 
 <template>
     <div class="movie-grid">
-        <MovieSkeleton v-if="isLoading" v-for="i in 8" :key="i" />
-        <MovieCard
-            v-if="movies.length > 0 && !isLoading"
-            v-for="movie in movies"
-            :key="movie.imdbID"
-            v-bind="movie"
-        />
+        <template v-if="isLoading">
+            <MovieSkeleton v-for="index in 8" :key="index" />
+        </template>
+        <template v-else>
+            <MovieCard v-for="movie in movies" :key="movie.imdbID" v-bind="movie" />
+        </template>
     </div>
 </template>
 
@@ -25,10 +23,9 @@ defineProps<{
 .movie-grid {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-md);
     margin: 0 auto;
-    padding-top: 3.125rem;
-    padding-bottom: 5.25rem;
+    padding: var(--layout-grid-top) 0 var(--layout-grid-bottom);
     width: 100%;
     align-items: start;
 }
@@ -48,7 +45,7 @@ defineProps<{
     .movie-grid {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        gap: 3.5rem;
+        gap: var(--layout-grid-column-gap);
     }
 }
 </style>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+defineOptions({ name: 'BaseButton' });
 
 type Variant = 'primary' | 'secondary' | 'third' | 'line';
 type Size = 's' | 'l';
@@ -27,66 +28,68 @@ const {
         :disabled="disabled"
         :autofocus="autofocus"
     >
-        <Icon name="icons:plus"
-              v-if="icon && variant !== 'primary'"
-              :class="['icon', { 'icon--disabled': disabled }]" />
-        <p class="btn-name">
+        <Icon
+            v-if="icon && variant !== 'primary'"
+            name="icons:plus"
+            :class="['icon', { 'icon--disabled': disabled }]"
+        />
+        <span class="btn-name">
             <slot />
-        </p>
+        </span>
     </button>
 </template>
 
 <style scoped>
 .button {
-    padding: 0.438rem 0.9716rem;
+    padding: var(--space-button-block) var(--space-button-inline);
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.31rem;
-    color: white;
-    font-size: 0.875rem;
-    gap: 0.31rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-on-brand);
+    font-size: var(--font-size-sm);
+    gap: var(--radius-sm);
     cursor: pointer;
 }
 
 .button:focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 1px;
+    outline: var(--focus-ring-width) solid var(--color-brand-hover);
+    outline-offset: var(--focus-ring-offset);
     z-index: 1;
 }
 
 .variant--primary {
-    background: var(--color-blue-primary);
+    background: var(--color-brand);
 }
 
 .variant--primary:hover {
-    background: var(--color-blue);
+    background: var(--color-brand-hover);
 }
 
 .variant--secondary {
     background: transparent;
-    border: 1px solid var(--color-border);
-    color: var(--color-blue);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-brand-hover);
 }
 
 .variant--secondary:hover {
-    border-color: var(--color-blue);
+    border-color: var(--color-brand-hover);
 }
 
 .variant--third {
     background: transparent;
     border: none;
-    color: var(--color-blue);
+    color: var(--color-brand-hover);
 }
 
 .variant--third:hover {
-    background: rgba(35, 79, 235, 0.1);
-    color: var(--color-blue-hover);
+    background: var(--color-brand-soft);
+    color: var(--color-brand-active);
 }
 
 .button:disabled {
     background: var(--color-border);
-    color: var(--color-disabled-text);
+    color: var(--color-text-disabled);
 }
 
 .icon {
@@ -94,6 +97,6 @@ const {
 }
 
 .icon--disabled {
-    color: var(--color-disabled-text);
+    color: var(--color-text-disabled);
 }
 </style>

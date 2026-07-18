@@ -1,76 +1,64 @@
-# Nuxt Minimal Starter
+# Nuxt Movie App
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Небольшое Nuxt 4 приложение для поиска фильмов через OMDb. Запросы к внешним API проходят через
+Nuxt server routes, поэтому OMDb API key не попадает в клиентский bundle. Авторизация использует
+demo API EscuelaJS и серверные `HttpOnly` cookies.
 
-## Setup
-
-Make sure to install dependencies:
+## Настройка
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+cp .env.example .env
 ```
 
-## Development Server
+Укажите `NUXT_OMDB_API_KEY` в `.env`. Остальные URL уже имеют demo-значения по умолчанию.
 
-Start the development server on `http://localhost:3000`:
+## Запуск
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+## Запуск в Docker
 
-Build the application for production:
+Соберите production-образ:
 
 ```bash
-# npm
+docker build -t nuxt-movie-app .
+```
+
+Запустите контейнер, передав OMDb API key только во время запуска:
+
+```bash
+docker run --rm \
+  -p 3000:3000 \
+  -e NUXT_OMDB_API_KEY=your_api_key \
+  --name nuxt-movie-app \
+  nuxt-movie-app
+```
+
+После запуска приложение доступно по адресу `http://localhost:3000`.
+
+Demo credentials EscuelaJS:
+
+```text
+email: john@mail.com
+password: changeme
+```
+
+Учётные данные приведены только для внешнего demo API и не записаны в форму входа приложения.
+
+## Проверки качества
+
+```bash
+npm run lint
+npm run typecheck
+npm test
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+## Переменные окружения
 
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-# nuxt-movie-app
+- `NUXT_OMDB_API_KEY` — обязательный OMDb API key.
+- `NUXT_OMDB_BASE_URL` — адрес OMDb, по умолчанию `https://www.omdbapi.com`.
+- `NUXT_AUTH_BASE_URL` — адрес auth API, по умолчанию EscuelaJS.

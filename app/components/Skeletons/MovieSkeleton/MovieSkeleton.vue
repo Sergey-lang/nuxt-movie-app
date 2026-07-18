@@ -17,9 +17,9 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1.43rem;
-    background: white;
-    border-radius: 0.625rem;
+    gap: var(--space-card-gap);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
     overflow: hidden;
 }
 
@@ -29,30 +29,30 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 0.625rem;
-    outline: 1px solid var(--color-blue-primary);
-    outline-offset: -1px;
+    border-radius: var(--radius-lg);
+    outline: var(--border-width) solid var(--color-brand);
+    outline-offset: calc(-1 * var(--border-width));
     overflow: hidden;
 }
 
 .poster-skeleton {
     width: 100%;
     height: 100%;
-    background-color: #e6eaf5;
-    animation: pulse 1.2s ease-in-out infinite;
+    background-color: var(--color-surface-skeleton);
+    animation: pulse var(--duration-skeleton) var(--easing-pulse) infinite;
 }
 
 .movie-info {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-xs);
 }
 
 .line {
-    height: 1rem;
-    background-color: #e6eaf5;
-    border-radius: 0.25rem;
-    animation: pulse 1.2s ease-in-out infinite;
+    height: var(--size-icon-sm);
+    background-color: var(--color-surface-skeleton);
+    border-radius: var(--radius-xs);
+    animation: pulse var(--duration-skeleton) var(--easing-pulse) infinite;
 }
 
 .w-80 {
@@ -74,7 +74,7 @@
 @keyframes pulse {
     0%,
     100% {
-        opacity: 0.5;
+        opacity: var(--opacity-skeleton-low);
     }
     50% {
         opacity: 1;
